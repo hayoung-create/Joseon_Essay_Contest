@@ -1,0 +1,582 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>JoseonEssayContest | 조선논술대전 · 박하영</title>
+<meta name="description" content="AI 훈장님과 함께 서당에서 배우고 과거시험에서 겨루는 논술 학습 앱. 박하영은 문제생성 LLM, 손글씨 OCR, 메모봇, AI API 서버를 만들었습니다.">
+<meta property="og:title" content="JoseonEssayContest | 조선논술대전 · 박하영">
+<meta property="og:description" content="문제생성 LLM · 손글씨 OCR · 메모봇 · AI API 서버를 만든 박하영의 프로젝트 페이지">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=Noto+Serif+KR:wght@400;700;900&display=swap">
+<style>
+:root{
+  --hanji:#f7eeda; --hanji2:#ebddbe; --page:#fbf5e8; --ink:#2b2420; --sub:#5b4d42; --line:#d9c8a2;
+  --red:#b33a2b; --teal:#2f5d62; --gold:#c9a227; --wood:#5a2e22;
+  --title:"Gowun Batang","Nanum Myeongjo","AppleMyungjo","Batang",serif;
+  --body:"Noto Serif KR","Nanum Myeongjo","AppleMyungjo","Batang",serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--page);color:var(--ink);font:400 17px/1.85 var(--body);word-break:keep-all;overflow-wrap:break-word}
+img,video,svg{display:block;max-width:100%;height:auto}
+a{color:var(--red);text-underline-offset:4px}
+a:focus-visible,button:focus-visible{outline:3px solid var(--red);outline-offset:3px}
+h1,h2,h3,h4,p,ul,ol,dl,dd,figure{margin:0}
+.wrap{max-width:1100px;margin:0 auto;padding:0 24px}
+section{padding-top:68px}
+.lead{margin-top:14px;max-width:40em;color:var(--sub)}
+.num{font-variant-numeric:lining-nums tabular-nums}
+.cap{font-size:14.5px;line-height:1.7;color:var(--sub);margin-top:12px}
+
+/* 상단 */
+.top{position:sticky;top:0;z-index:5;background:var(--wood);color:var(--hanji)}
+.top .wrap{display:flex;align-items:center;gap:24px;height:56px}
+.top a{color:var(--hanji);text-decoration:none;font-family:var(--title);white-space:nowrap}
+.top .name{font-weight:700;margin-right:auto;font-size:18px}
+.top nav{display:flex;gap:22px;font-size:16px}
+.top nav a:hover{text-decoration:underline}
+.top a:focus-visible{outline-color:var(--gold)}
+
+/* 첫 화면: 한지와 산수 */
+.hero{padding:24px 0 0}
+.board{position:relative;overflow:hidden;border:10px solid var(--wood);border-radius:12px;background:linear-gradient(var(--hanji),var(--hanji2))}
+.board::before{content:"";position:absolute;inset:12px;border:1.5px solid rgba(43,36,32,.5);outline:1px solid rgba(179,58,43,.45);outline-offset:-9px;pointer-events:none;z-index:2}
+.scene{position:absolute;left:0;right:0;bottom:0;width:100%;height:52%;max-width:none}
+.branch{position:absolute;left:0;top:0;width:300px}
+.in{position:relative;z-index:1;display:grid;grid-template-columns:minmax(0,1fr) 256px;gap:48px;align-items:center;padding:74px 78px 62px}
+.ttl{display:flex;align-items:flex-start;gap:14px}
+h1{font:700 clamp(40px,7.2vw,82px)/1.1 var(--title);letter-spacing:.04em;white-space:nowrap}
+.seal{display:inline-grid;place-items:center;flex:none;background:var(--red);color:var(--hanji);font:900 24px/1 var(--body);width:48px;height:48px;border-radius:6px;box-shadow:inset 0 0 0 3px var(--red),inset 0 0 0 4.5px var(--hanji);transform:rotate(-4deg)}
+.hero .what{font:400 21px/1.7 var(--title);margin-top:16px;max-width:24em}
+.me-line{margin-top:30px;padding-top:24px;border-top:1.5px solid var(--ink);max-width:560px}
+.me-line b{font:700 30px/1.3 var(--title)}
+.me-line p{font:700 19px/1.6 var(--title);color:var(--red);margin-top:4px}
+.facts{display:grid;grid-template-columns:1fr 1fr;max-width:560px;margin-top:22px;border:1.5px solid var(--ink);background:rgba(251,245,232,.88)}
+.facts div{padding:10px 16px}
+.facts div:last-child{border-left:1px solid var(--line)}
+.facts dt{font-size:14px;line-height:1.5;color:var(--sub)}
+.facts dd{font:700 18px/1.5 var(--title)}
+.me-line .d{margin-top:8px;font-size:16.5px;line-height:1.8}
+.btns{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
+.btn{display:inline-block;padding:10px 20px;border:1.5px solid var(--ink);border-radius:4px;background:var(--page);color:var(--ink);text-decoration:none;font:700 16.5px/1.6 var(--title)}
+.btn.main{background:var(--red);border-color:var(--red);color:#fff}
+.btn:hover{background:var(--ink);border-color:var(--ink);color:var(--hanji)}
+.phone{border:8px solid var(--ink);border-radius:34px;overflow:hidden;background:var(--ink)}
+.phone img{width:100%;border-radius:26px}
+.petal{position:absolute;top:-20px;width:9px;height:6px;border-radius:50%;background:#f2b8b5;z-index:1;animation:fall 12s linear infinite}
+@keyframes fall{0%{transform:translate(0,0);opacity:0}10%{opacity:1}90%{opacity:1}100%{transform:translate(-110px,640px) rotate(400deg);opacity:0}}
+
+/* 장 제목 */
+.h{display:flex;align-items:center;gap:16px}
+.h span{flex:none;display:grid;place-items:center;width:46px;height:46px;border-radius:50%;border:2px solid var(--ink);font:700 22px/1 var(--body)}
+h2{font:700 33px/1.4 var(--title);text-wrap:balance}
+.div{margin:56px auto 0;width:100%;max-width:1000px}
+.div + section{padding-top:44px}
+
+/* 제가 한 일 */
+.papers{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin-top:34px}
+.paper{display:block;color:var(--ink);text-decoration:none;background:var(--hanji);border:1px solid var(--line);border-top:8px solid var(--red);padding:26px 28px 28px}
+.paper:hover{border-color:var(--red)}
+.paper .t{display:flex;align-items:center;gap:12px;font:700 22px/1.4 var(--title)}
+.paper .seal{width:38px;height:38px;font-size:19px}
+.paper .big{font:700 40px/1.2 var(--title);color:var(--red);margin-top:18px}
+.paper .of{font-size:15px;color:var(--sub);line-height:1.6}
+.paper p{margin-top:14px;font-size:16.5px;line-height:1.8}
+.also{display:grid;grid-template-columns:repeat(3,1fr);gap:22px 36px;margin-top:34px;padding-top:28px;border-top:1.5px solid var(--ink)}
+.also h3,.trio h3{font:700 19px/1.5 var(--title)}
+.also p{font-size:16px;line-height:1.8;color:var(--sub);margin-top:4px}
+
+/* 왜 */
+.why{display:grid;grid-template-columns:repeat(3,1fr);gap:32px;margin-top:30px}
+.why strong{display:block;font:700 38px/1.2 var(--title)}
+.why p{margin-top:8px;color:var(--sub);font-size:16px;line-height:1.75}
+
+/* 시연 */
+.screen{margin-top:30px;border:10px solid var(--wood);border-radius:10px;overflow:hidden;background:var(--hanji2)}
+.screen video{width:100%;aspect-ratio:1920/1216}
+.chap{display:flex;flex-wrap:wrap;gap:9px;margin-top:18px}
+.chap button{font:700 16px/1.4 var(--title);padding:9px 14px;border-radius:4px;border:1.5px solid var(--line);background:transparent;color:var(--sub);cursor:pointer}
+.chap button.me{background:var(--red);border-color:var(--red);color:#fff}
+.chap button:hover{border-color:var(--ink);background:var(--ink);color:var(--hanji)}
+
+/* 과거길 두루마리 */
+.scroll-map{display:grid;grid-template-columns:18px minmax(0,1fr) 18px;margin-top:34px;align-items:stretch}
+.rod{background:linear-gradient(90deg,#4a2a1c,#8a5a3c,#4a2a1c);border-radius:9px;margin:-10px 0;position:relative}
+.rod::before,.rod::after{content:"";position:absolute;left:2px;width:14px;height:14px;border-radius:50%;background:var(--gold)}
+.rod::before{top:-8px}.rod::after{bottom:-8px}
+.road{list-style:none;margin:0;padding:34px 22px 30px;background:linear-gradient(var(--hanji),var(--hanji2));display:grid;grid-template-columns:repeat(6,1fr)}
+.road li{position:relative;text-align:center;padding:0 8px}
+.road li::before{content:"";position:absolute;left:calc(-50% + 24px);width:calc(100% - 48px);top:21px;border-top:3px dashed #8a6a3e}
+.road li:first-child::before{display:none}
+.road i{position:relative;display:grid;place-items:center;width:44px;height:44px;margin:0 auto;border-radius:50%;background:var(--page);border:2.5px solid var(--ink);font:700 18px/1 var(--body);color:#fff}
+.road .a i{background:var(--red);border-color:var(--red)}
+.road .b i{background:var(--teal);border-color:var(--teal)}
+.road .ab i{background:linear-gradient(90deg,var(--red) 50%,var(--teal) 50%)}
+.road h3{font:700 18px/1.4 var(--title);margin-top:12px}
+.road p{font-size:14.5px;line-height:1.65;color:var(--sub);margin-top:4px}
+.legend{display:flex;flex-wrap:wrap;gap:6px 22px;margin-top:26px;font-size:15.5px}
+.legend i{display:inline-block;width:14px;height:14px;border-radius:50%;margin-right:8px;vertical-align:-1px}
+.servers{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:26px}
+.srv{border:1.5px solid var(--teal);padding:20px 24px}
+.srv.a{border:2.5px solid var(--red);background:var(--hanji)}
+.srv h3{font:700 19px/1.5 var(--title)}
+.srv p,.base p{font-size:16px;color:var(--sub);line-height:1.75}
+.base{margin-top:20px;border-top:1.5px solid var(--ink);padding-top:16px}
+
+/* 풀어낸 문제 */
+.case{margin-top:64px;padding-top:40px;border-top:3px double var(--ink)}
+.case.first{margin-top:34px}
+.case .head{display:flex;gap:20px;align-items:flex-start}
+.case .head .seal{width:60px;height:60px;font-size:31px}
+.case h3.q{font:700 27px/1.45 var(--title);text-wrap:balance}
+.case .sum{margin-top:6px;font-size:17.5px;max-width:38em}
+.cols{display:grid;grid-template-columns:minmax(0,1fr) 244px;gap:56px;margin-top:32px;align-items:start}
+.steps{list-style:none;margin:0;padding:0}
+.steps li{margin-top:26px}.steps li:first-child{margin-top:0}
+.steps h4{font:700 19px/1.5 var(--title)}
+.steps p{margin-top:2px}
+.tbl{overflow-x:auto;margin-top:32px}
+table{border-collapse:collapse;width:100%;font-size:16.5px;line-height:1.65}
+caption{text-align:left;font:700 18px/1.5 var(--title);padding-bottom:10px}
+th,td{text-align:left;padding:12px 14px 12px 0;border-bottom:1px solid var(--line);vertical-align:top}
+thead th{border-bottom:2px solid var(--ink);font-size:15.5px}
+tbody th{font-weight:400}
+td.good{font-weight:700;color:var(--red)}
+.n{white-space:nowrap}
+.hand{margin-top:30px;border:1px solid var(--line);background:var(--hanji)}
+.hand img{width:100%}
+.hand dl{display:grid;grid-template-columns:auto 1fr;gap:6px 22px;padding:18px 22px;font-size:16.5px}
+.hand dt{color:var(--sub)}
+.hand .ok{color:var(--red);font-weight:700}
+.bars{margin-top:32px}
+.bars .t{font:700 18px/1.5 var(--title)}
+.bar{display:grid;grid-template-columns:130px 1fr;gap:14px;align-items:center;margin-top:10px;font-size:16px}
+.bar div{display:flex;gap:2px;height:36px}
+.bar i{font-style:normal;display:grid;place-items:center;color:#fff;font-weight:700;font-size:15.5px}
+.k1{background:var(--red)}.k2{background:#7a6a5a}.k3{background:#d3c19a}
+.bar i.k3{color:var(--ink)}
+.key{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:12px;font-size:14.5px;color:var(--sub)}
+.key i{display:inline-block;width:12px;height:12px;margin-right:6px;vertical-align:-1px}
+.more{margin-top:20px}
+.trio{display:grid;grid-template-columns:1fr 1fr;gap:26px 48px;margin-top:30px}
+.trio p{margin-top:2px;font-size:16.5px}
+
+/* 호패 */
+.beam{height:16px;border-radius:5px;background:linear-gradient(#6b3a28,#4a2a1c);margin-top:38px}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:48px}
+.who{display:grid;grid-template-columns:104px minmax(0,1fr);gap:26px;align-items:start}
+.hopae{position:relative;margin-top:34px;height:250px;border:2px solid #6b4a2e;border-radius:26px 26px 10px 10px;background:linear-gradient(100deg,#c28a5a,#d3a273 45%,#b57c4f);display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:32px 0 18px}
+.hopae::before{content:"";position:absolute;top:-36px;left:50%;height:50px;border-left:3px solid var(--red)}
+.hopae::after{content:"";position:absolute;bottom:-40px;left:50%;width:14px;height:38px;margin-left:-7px;background:var(--red);border-top:6px solid var(--gold);clip-path:polygon(15% 0,85% 0,100% 100%,0 100%)}
+.hopae b{font:700 33px/1.2 var(--title);writing-mode:vertical-rl;letter-spacing:.06em}
+.hopae .seal{width:36px;height:36px;font-size:18px;transform:none}
+.who.b .seal{background:var(--teal);box-shadow:inset 0 0 0 3px var(--teal),inset 0 0 0 4.5px var(--hanji)}
+.who h3{font:700 21px/1.5 var(--title);margin-top:34px}
+.links{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:34px}
+.links a{display:block;padding:16px 18px;border:1.5px solid var(--ink);border-radius:4px;color:var(--ink);text-decoration:none}
+.links b{display:block;font:700 19px/1.5 var(--title)}
+.links span{display:block;font-size:14.5px;line-height:1.6;color:var(--sub)}
+.links a:hover{background:var(--ink);border-color:var(--ink);color:var(--hanji)}.links a:hover span{color:var(--hanji)}
+.who ul{margin:10px 0 0;padding:0;list-style:none}
+.who li{padding:9px 0;border-bottom:1px solid var(--line);font-size:16.5px;line-height:1.6}
+.tools{margin-top:60px}
+.todo{margin:24px 0 0;padding:0;list-style:none}
+.todo li{padding:14px 0;border-bottom:1px solid var(--line)}
+.todo b{font:700 18.5px/1.5 var(--title);display:block}
+footer{margin-top:84px;background:var(--wood);color:var(--hanji);padding:36px 0 40px;text-align:center;font-family:var(--title)}
+footer a{color:var(--hanji)}
+
+/* 오른쪽 위치 표시 */
+.rail{position:fixed;right:10px;top:calc(50% + 28px);transform:translateY(-50%);z-index:4;font-family:var(--title)}
+.rail button{display:none}
+.rail ol{list-style:none;margin:0;padding:0}
+.rail>ol{position:relative;width:82px}
+.rail>ol::before{content:"";position:absolute;left:50%;top:16px;bottom:30px;border-left:2px dashed #b99a68}
+.rail li{position:relative}
+.rail>ol>li+li{margin-top:9px}
+.rail a{display:block;text-align:center;text-decoration:none;color:var(--sub);font-size:13.5px;line-height:1.4}
+.rail i{display:grid;place-items:center;width:32px;height:32px;margin:0 auto;border-radius:50%;border:2px solid var(--ink);background:var(--page);color:var(--ink);font:700 15px/1 var(--body)}
+.rail span{display:inline-block;background:var(--page);padding:1px 3px}
+.rail a:hover{color:var(--red)}.rail a:hover i{border-color:var(--red);color:var(--red)}
+.rail .on>a{color:var(--red);font-weight:700}
+.rail .on>a i{background:var(--red);border-color:var(--red);color:#fff}
+.rail li ol{display:none;background:var(--page);padding:2px 0}
+.rail .on ol{display:block}
+.rail li ol a{padding:2px 0;font-size:13px}
+@media (min-width:1240px) and (max-height:640px){.rail>ol>li+li{margin-top:4px}.rail i{width:26px;height:26px;font-size:13px}.rail a{font-size:12.5px;line-height:1.25}}
+@media (max-width:1239px){
+  .rail{top:auto;bottom:16px;right:16px;transform:none}
+  .rail button{display:flex;align-items:center;gap:8px;margin-left:auto;padding:6px 14px 6px 6px;border:2px solid var(--red);border-radius:24px;background:var(--page);color:var(--ink);font:700 15px/1.4 var(--title);cursor:pointer}
+  .rail button i{background:var(--red);border-color:var(--red);color:#fff}
+  .rail button span{background:none;padding:0}
+  .rail>ol{display:none;position:absolute;right:0;bottom:56px;width:210px;max-height:calc(100vh - 150px);overflow:auto;background:var(--page);border:2px solid var(--wood);border-radius:8px;padding:8px}
+  .rail>ol::before{display:none}
+  .rail.open>ol{display:block}
+  .rail>ol>li+li{margin-top:0}
+  .rail>ol>li>a{display:flex;align-items:center;gap:12px;padding:6px 8px;font-size:16px}
+  .rail>ol i{margin:0}.rail span{background:none}
+  .rail li ol{display:block;padding:0 0 4px 52px}
+  .rail li ol a{text-align:left;font-size:14.5px;padding:5px 0}
+}
+@media print{.rail{display:none}}
+
+@media (max-width:900px){
+  .in{grid-template-columns:minmax(0,1fr);padding:64px 40px 48px;gap:34px}
+  .in .phone{width:220px;justify-self:center}
+  .pair{grid-template-columns:minmax(0,1fr);gap:56px}
+  .links{grid-template-columns:1fr 1fr}
+  .road{grid-template-columns:1fr;padding:26px 22px;gap:22px}
+  .road li{display:grid;grid-template-columns:44px 1fr;column-gap:16px;text-align:left;padding:0}
+  .road li::before{left:20px;width:0;top:-24px;height:26px;border-top:0;border-left:3px dashed #8a6a3e}
+  .road i{grid-row:1/3;margin:0}
+  .road h3{margin-top:0}
+  .cols{grid-template-columns:minmax(0,1fr);gap:30px}
+  .cols figure{max-width:240px}
+}
+@media (max-width:640px){
+  body{font-size:16px}
+  .wrap{padding:0 18px}
+  section{padding-top:52px}.div{margin-top:40px}
+  h2{font-size:25px}.h{gap:12px}.h span{width:40px;height:40px;font-size:19px}
+  .top nav{gap:14px;font-size:15px}.top .opt{display:none}.top .name{font-size:15.5px}
+  .hero{padding-top:12px}.board{border-width:7px}
+  .in{padding:60px 28px 40px}
+  .paper{padding:22px 20px 24px}.paper .big{font-size:31px}.me-line p{font-size:17px}
+  .ttl{gap:8px}.ttl .seal{width:34px;height:34px;font-size:17px}
+  h1{font-size:clamp(32px,10.4vw,52px);letter-spacing:0}
+  .hero .what{font-size:18px}.branch{width:190px}
+  .papers,.also,.why,.servers,.trio{grid-template-columns:1fr}
+  .case .head{gap:14px}.case .head .seal{width:46px;height:46px;font-size:24px}
+  .case h3.q{font-size:22px}
+  .bar{grid-template-columns:1fr;gap:2px}
+  .who{grid-template-columns:84px minmax(0,1fr);gap:18px}
+  .facts div{padding:8px 12px}.facts dd{font-size:15.5px}.links{gap:10px}.links a{padding:12px 14px}.links b{font-size:17px}
+  .hopae{height:220px}.hopae b{font-size:28px}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.petal{display:none}}
+</style>
+</head>
+<body>
+
+<header class="top"><div class="wrap">
+  <a class="name" href="#top">JoseonEssayContest</a>
+  <nav aria-label="페이지 메뉴">
+    <a href="#role">제가 한 일</a><a href="#demo">시연</a><a class="opt" href="#how">과거길</a><a class="opt" href="#work">문제 해결</a><a href="#team">팀·링크</a>
+  </nav>
+</div></header>
+
+<nav class="rail" aria-label="장 바로가기">
+  <button type="button" aria-expanded="false" aria-controls="toc"><i aria-hidden="true">論</i><span>목차</span></button>
+  <ol id="toc">
+    <li><a href="#role"><i aria-hidden="true">一</i><span>제가 한 일</span></a></li>
+    <li><a href="#why"><i aria-hidden="true">二</i><span>왜 만들었나</span></a></li>
+    <li><a href="#demo"><i aria-hidden="true">三</i><span>시연 영상</span></a></li>
+    <li><a href="#how"><i aria-hidden="true">四</i><span>과거길</span></a></li>
+    <li><a href="#work"><i aria-hidden="true">五</i><span>문제 해결</span></a>
+      <ol><li><a href="#qg">문제생성</a></li><li><a href="#ocr">OCR</a></li><li><a href="#memo">메모봇</a></li><li><a href="#api">서버·앱</a></li></ol></li>
+    <li><a href="#next"><i aria-hidden="true">六</i><span>다음 걸음</span></a></li>
+    <li><a href="#team"><i aria-hidden="true">七</i><span>팀·링크</span></a></li>
+  </ol>
+</nav>
+
+<main id="top">
+
+<div class="hero"><div class="wrap"><div class="board">
+  <svg class="scene" viewBox="0 190 1200 270" preserveAspectRatio="none" aria-hidden="true">
+    <defs>
+      <linearGradient id="far" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6e6a62" stop-opacity=".3"/><stop offset="1" stop-color="#6e6a62" stop-opacity="0"/></linearGradient>
+      <linearGradient id="near" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2b2420" stop-opacity=".3"/><stop offset="1" stop-color="#2b2420" stop-opacity="0"/></linearGradient>
+    </defs>
+    <path fill="url(#far)" d="M0 330C120 250 200 270 280 300C360 240 430 200 520 290C600 260 680 230 760 300C850 220 930 210 1020 290C1090 260 1150 250 1200 280V460H0Z"/>
+    <path fill="url(#near)" d="M0 400C90 330 150 340 210 370C260 330 300 300 360 360C460 400 600 420 700 410C780 360 840 330 900 370C950 340 1010 300 1080 350C1130 380 1170 370 1200 360V460H0Z"/>
+  </svg>
+  <svg class="branch" viewBox="0 0 320 190" aria-hidden="true">
+    <defs><g id="plum"><g fill="#f2b8b5" stroke="#d98c8a" stroke-width=".6"><circle cy="-5" r="4.6"/><circle cx="4.8" cy="-1.5" r="4.6"/><circle cx="3" cy="4.1" r="4.6"/><circle cx="-3" cy="4.1" r="4.6"/><circle cx="-4.8" cy="-1.5" r="4.6"/></g><circle r="1.8" fill="#c9a227"/></g></defs>
+    <g fill="none" stroke="#2b2420" stroke-linecap="round"><path stroke-width="4.5" d="M0 22C70 32 110 52 160 46C200 42 230 60 290 52"/><path stroke-width="2.4" d="M110 42C128 24 144 18 172 16"/></g>
+    <use href="#plum" x="160" y="46"/><use href="#plum" x="174" y="15"/><use href="#plum" x="291" y="52"/><use href="#plum" x="78" y="33"/><use href="#plum" x="226" y="51"/>
+  </svg>
+  <i class="petal" style="left:34%"></i><i class="petal" style="left:58%;animation-delay:4s;animation-duration:14s"></i><i class="petal" style="left:80%;animation-delay:7s"></i><i class="petal" style="left:94%;animation-delay:2s;animation-duration:15s"></i>
+  <div class="in">
+    <div>
+      <div class="ttl"><h1>조선논술대전</h1><span class="seal" aria-hidden="true">論</span></div>
+      <p class="what">AI 훈장님과 함께 서당에서 배우고, 과거시험에서 겨루는 논술 학습 앱</p>
+      <div class="me-line">
+        <b>박하영</b>
+        <p>논제를 내고, 글을 읽고, 길을 여는 일</p>
+        <div class="d">문제생성 LLM 파인튜닝, 손글씨 OCR, 메모봇, AI API 서버와 앱 연결을 맡았습니다.</div>
+      </div>
+      <dl class="facts">
+        <div><dt>팀</dt><dd>과거보러가조 <span class="n">· 2명</span></dd></div>
+        <div><dt>최종 개발</dt><dd>2026.12</dd></div>
+      </dl>
+      <div class="btns"><a class="btn main" href="#demo">시연 영상 보기</a><a class="btn" href="https://github.com/gonggong77/josunEssayContest/tree/main/hayoung">제가 쓴 코드 보기</a></div>
+    </div>
+    <div class="phone"><img src="images/intro.jpg" width="748" height="1620" alt="앱 인트로 화면. 갓 쓴 유생이 옛 지도 위 과거길을 걸어 서당 입문, 원고지에 쓰기, 채점을 지나 훈장님 수업으로 향한다."></div>
+  </div>
+</div></div></div>
+
+<section id="role"><div class="wrap">
+  <div class="h"><span aria-hidden="true">一</span><h2>제가 한 일</h2></div>
+  <p class="lead">학생이 논제를 받는 순간부터 글을 내는 순간까지 쓰는 AI 기능을 만들었습니다. 데이터와 모델부터 서버, 앱 화면까지 이었습니다.</p>
+  <div class="papers num">
+    <a class="paper" href="#qg"><span class="t"><span class="seal" aria-hidden="true">問</span>문제생성 LLM</span>
+      <div class="big">0/30 → 30/30</div><div class="of">앱이 읽을 수 있는 형식으로 답한 세트 (파인튜닝 전후)</div>
+      <p>말 한마디로 찬반 논제 2개를 추천합니다. 학습 데이터 1,100행을 만들고 7B 모델을 QLoRA로 학습했습니다.</p></a>
+    <a class="paper" href="#ocr"><span class="t"><span class="seal" aria-hidden="true">讀</span>손글씨 OCR</span>
+      <div class="big">8/20 → 16/20</div><div class="of">틀린 맞춤법을 쓴 그대로 읽은 곳 (모델 교체 전후)</div>
+      <p>종이에 쓴 답안을 사진으로 읽습니다. 여러 모델을 비교해 바꾸고, 글줄이 뒤섞이거나 빠지는 문제를 풀었습니다.</p></a>
+    <a class="paper" href="#memo"><span class="t"><span class="seal" aria-hidden="true">記</span>메모봇</span>
+      <div class="big">잘못된 거절 0/65</div><div class="of">답해야 할 질문 65개를 하나도 막지 않음</div>
+      <p>사전과 위키백과에서 찾은 근거로 배경지식만 알려 줍니다. 글을 대신 써 달라는 요청은 거절합니다.</p></a>
+    <a class="paper" href="#api"><span class="t"><span class="seal" aria-hidden="true">通</span>AI API 서버와 앱 연결</span>
+      <div class="big">세 기능, 서버 하나</div><div class="of">문제생성과 메모봇이 모델 하나를 함께 씀</div>
+      <p>세 기능을 FastAPI 서버로 묶고, 서당과 과거시험, 사진 제출 화면에 실제로 연결했습니다.</p></a>
+  </div>
+  <div class="also">
+    <div><h3>논제 데이터 구축</h3><p>조선의 과거시험 문제인 책문 72문항을 모아 현대어로 풀고 유형을 붙였습니다. 매주 월요일 0시에 새 논제로 바뀝니다.</p></div>
+    <div><h3>뉴스 논제 (MCP)</h3><p>"요즘 이슈로"라고 하면 정책브리핑 뉴스를 찾아 논제를 만들고 출처를 붙입니다.</p></div>
+    <div><h3>인트로, 화면, 소개 영상</h3><p>과거길 인트로 애니메이션과 서당, 메모봇, 답안 이력 화면을 만들고 <a href="https://www.youtube.com/watch?v=qfXVBATKFz0">30초 소개 영상</a>을 제작했습니다.</p></div>
+  </div>
+</div></section>
+
+<img class="div" src="images/divider.svg" width="1200" height="60" alt="">
+
+<section id="why"><div class="wrap">
+  <div class="h"><span aria-hidden="true">二</span><h2>왜 만들었나</h2></div>
+  <p class="lead">글을 AI에 맡기는 학생은 많은데, 논술을 배울 곳은 대도시에 몰려 있습니다. 그래서 글을 대신 써 주는 AI 대신, 학생이 직접 쓰고 고치게 돕는 AI를 만들었습니다.</p>
+  <div class="why num">
+    <div><strong>56.3%</strong><p>AI를 쓰는 중3~고3 중 숙제·수행평가 글을 AI에 맡긴 비율</p></div>
+    <div><strong>10.8%</strong><p>2025년 중3 국어 기초학력 미달 비율</p></div>
+    <div><strong>2.8%</strong><p>논술전형 신입생 중 읍·면 지역 고교 출신 비율</p></div>
+  </div>
+  <p class="cap">출처: 파이낸셜뉴스(2026.11, 중3~고3 904명 설문), 국가지표체계·교육부 사교육비 조사 인용 보도, 노컷뉴스, 이투데이 외</p>
+</div></section>
+
+<section id="demo"><div class="wrap">
+  <div class="h"><span aria-hidden="true">三</span><h2>시연 영상</h2></div>
+  <p class="lead">1분 36초 동안 앱 전체를 둘러봅니다. 붉은 단추를 누르면 제가 만든 장면으로 바로 갑니다.</p>
+  <div class="screen"><video id="v" controls playsinline preload="none" poster="images/poster.jpg" src="videos/service-intro.mp4"></video></div>
+  <div class="chap num">
+    <button class="me" data-t="0">0:00 과거길 인트로</button>
+    <button class="me" data-t="8">0:08 이번 주 책문</button>
+    <button class="me" data-t="21">0:21 메모봇</button>
+    <button data-t="31">0:31 평가 결과</button>
+    <button class="me" data-t="53">0:53 논제 추천</button>
+    <button class="me" data-t="59">0:59 손글씨 OCR</button>
+    <button data-t="67">1:07 훈장님 수업</button>
+    <button class="me" data-t="88">1:28 답안 이력</button>
+  </div>
+  <p class="cap">다른 사람의 답안을 보는 장면은 회차 마감 전이라 예시 답안으로 촬영했습니다.</p>
+</div></section>
+
+<img class="div" src="images/divider.svg" width="1200" height="60" alt="">
+
+<section id="how"><div class="wrap">
+  <div class="h"><span aria-hidden="true">四</span><h2>과거길: 학생이 걷는 여섯 걸음</h2></div>
+  <p class="lead">두 사람이 길을 나눠 닦았습니다. 저는 논제와 글쓰기를, 이현경 님은 채점과 수업을 맡았고 나머지 두 걸음은 함께 만들었습니다.</p>
+  <div class="scroll-map"><div class="rod"></div>
+    <ol class="road">
+      <li class="a"><i>一</i><h3>논제 받기</h3><p>문제생성 LLM이 찬반 논제 2개 추천</p></li>
+      <li class="a"><i>二</i><h3>글쓰기</h3><p>원고지나 손글씨 사진, 막히면 메모봇</p></li>
+      <li class="b"><i>三</i><h3>채점</h3><p>평가 LLM이 11개 항목을 채점</p></li>
+      <li class="b"><i>四</i><h3>스승의 수업</h3><p>훈장님이 부족한 항목을 질문으로 지도</p></li>
+      <li class="ab"><i>五</i><h3>고쳐 쓰기</h3><p>재평가(현경), 전후 글 비교 이력(하영)</p></li>
+      <li class="ab"><i>六</i><h3>과거시험</h3><p>책문과 주간 회차(하영), 답안 보기와 추천(현경)</p></li>
+    </ol><div class="rod"></div></div>
+  <div class="legend"><span><i style="background:var(--red)"></i>박하영</span><span><i style="background:var(--teal)"></i>이현경</span><span><i style="background:linear-gradient(90deg,var(--red) 50%,var(--teal) 50%)"></i>함께</span></div>
+  <div class="servers">
+    <div class="srv a"><h3>AI 서버 (박하영)</h3><p>FastAPI. 논제 추천, 메모봇, 손글씨 OCR<br>뉴스, 국어사전, 위키백과에서 근거를 찾음</p></div>
+    <div class="srv"><h3>훈장님 서버 (이현경)</h3><p>FastAPI, LangGraph. 평가, 수업, 로그인<br>맞춤법 API와 Claude Sonnet을 함께 씀</p></div>
+  </div>
+  <div class="base"><p>앱(React, TypeScript, Capacitor)이 두 서버를 부릅니다. 두 서버는 RTX 4090 한 장에 올린 A.X 4.0 Light 7B 하나를 함께 쓰고, 기능마다 LoRA 어댑터만 바꿉니다. 손글씨는 KoHandOCR이 따로 읽습니다.</p></div>
+</div></section>
+
+<section id="work"><div class="wrap">
+  <div class="h"><span aria-hidden="true">五</span><h2>제가 풀어낸 문제들</h2></div>
+
+  <article class="case first" id="qg">
+    <div class="head"><span class="seal" aria-hidden="true">問</span><div>
+      <h3 class="q">문제생성 LLM: 안 되는 부분만 골라 학습시켰습니다</h3>
+      <p class="sum">기본 모델은 논제를 달라고 하면 제목과 찬반 근거까지 긴 글을 썼습니다. 앱은 논제를 꺼낼 수 없었고, 학생은 찬반을 고를 수 없었습니다.</p></div></div>
+    <div class="cols">
+      <ol class="steps">
+        <li><h4>학습할 범위를 좁혔습니다</h4><p>요청을 이해하는 일은 프롬프트만으로 충분했습니다. 시험 81건에서 분야를 모두 맞혔습니다. 그래서 논제를 쓰는 일만 파인튜닝했습니다.</p></li>
+        <li><h4>데이터 만드는 방법을 바꿨습니다</h4><p>서비스 초기라 학습에 쓸 학생 데이터가 없었습니다. 먼저 A.X 같은 공개 모델에게 만들게 하니 문제 있는 논제가 45~57%였습니다. 이 길을 접고 외부 LLM으로 1,100행(논제 2,200개)을 새로 만들어 표본을 직접 읽고 검토했습니다.</p></li>
+        <li><h4>과적합이 시작되기 전을 골랐습니다</h4><p>A.X 4.0 Light 7B를 4비트 QLoRA로 4.8분 학습했습니다. 60스텝 뒤로 검증 손실이 다시 올라, 가장 낮았던 지점의 어댑터를 골랐습니다.</p></li>
+        <li><h4>오늘의 뉴스로 논제를 냅니다</h4><p>정책브리핑 뉴스 검색을 MCP 도구로 만들었습니다. 기사를 찾고, 논제를 쓰고, 검수한 뒤 출처를 붙입니다. 앞선 대화도 기억해 겹치지 않는 논제를 줍니다.</p></li>
+      </ol>
+      <figure><div class="phone"><img loading="lazy" src="images/topic.jpg" width="720" height="1558" alt="서당 화면. 이번 주 사회 뉴스로 논제를 만들어 달라는 요청에 찬반 논제 2개와 뉴스 출처가 나온다."></div><figcaption class="cap">이번 주 뉴스로 만든 논제와 출처</figcaption></figure>
+    </div>
+    <div class="tbl"><table class="num">
+      <caption>파인튜닝 전후 (학습에 없던 같은 요청 30세트)</caption>
+      <thead><tr><th>무엇을 쟀나</th><th class="n">전</th><th class="n">후</th></tr></thead>
+      <tbody>
+        <tr><th>앱이 읽을 수 있는 형식으로 답한 세트</th><td class="n">0/30</td><td class="n good">30/30</td></tr>
+        <tr><th>형식 검사에서 떨어진 논제 (낮을수록 좋음)</th><td class="n">42/54 (78%)</td><td class="n good">1/60 (1.7%)</td></tr>
+      </tbody></table></div>
+    <p class="cap">학습 데이터를 그대로 베낀 논제는 0개였습니다. 요청 한 건은 판단과 검수까지 1.3~2.3초 걸립니다(RTX 4090).</p>
+    <p class="more"><a href="https://github.com/gonggong77/josunEssayContest/tree/main/hayoung/question_gen">문제생성 LLM 코드와 실험 기록</a></p>
+  </article>
+
+  <article class="case" id="ocr">
+    <div class="head"><span class="seal" aria-hidden="true">讀</span><div>
+      <h3 class="q">손글씨 OCR: 똑똑한 모델이 학생의 실수를 지우고 있었습니다</h3>
+      <p class="sum">이 앱은 맞춤법도 채점합니다. 그래서 OCR은 틀린 글자를 틀린 그대로 옮겨야 합니다.</p></div></div>
+    <figure class="hand">
+      <img loading="lazy" src="images/handwriting.jpg" width="1400" height="118" alt="손글씨 한 줄: 나도 요즘 일부로 휴대폰을 멀리 두고, 왠만하면 밤에는 보지 않는다.">
+      <dl><dt>종이에 쓴 글</dt><dd>일부로, 왠만하면</dd><dt>이전 모델</dt><dd>일부러, 웬만하면 (고쳐 버림)</dd><dt>바꾼 모델</dt><dd class="ok">일부로, 왠만하면 (쓴 그대로)</dd></dl>
+    </figure>
+    <div class="cols">
+      <ol class="steps">
+        <li><h4>원고지 칸 분류기를 직접 학습했습니다</h4><p>합성 데이터에서는 96.7%였지만 실제 사진에서는 86.5%였습니다. 학습을 늘려도 나아지지 않아 사진을 통째로 읽는 방식으로 바꿨습니다.</p></li>
+        <li><h4>비전 언어 모델의 함정을 찾았습니다</h4><p>A.X 4.0 VL은 글자를 잘 읽었지만 틀린 맞춤법 20곳 중 10곳을 고쳐 읽었습니다. 지시문을 세 가지로 바꿔도 그대로여서, 글자만 읽는 OCR로 방향을 틀었습니다.</p></li>
+        <li><h4>뒤섞인 글줄을 바로잡았습니다</h4><p>같은 사진으로 후보를 비교해 공개 모델 KoHandOCR을 골랐습니다. 글 조각의 순서가 뒤섞이는 문제는 줄 단위로 다시 잇고 겹친 글자를 걸러, 글자 오류율을 19.4%에서 1.4%로 낮췄습니다.</p></li>
+        <li><h4>사라지는 줄을 되살렸습니다</h4><p>사진이 작아지면 한 줄이 통째로 빠졌습니다. 사진을 세 가지 크기로 읽고 글자가 가장 많이 읽힌 결과를 쓰게 해, 2000px 사진의 오류율을 15.9%에서 1.6%로 낮췄습니다.</p></li>
+      </ol>
+      <figure><div class="phone"><img loading="lazy" src="images/ocr.jpg" width="720" height="1558" alt="OCR 결과 화면. 읽은 글이 원고지에 들어가 있고 잘못 읽은 글자를 고칠 수 있다."></div><figcaption class="cap">읽은 글을 확인하고 내는 화면</figcaption></figure>
+    </div>
+    <div class="bars num" role="img" aria-label="틀린 맞춤법 20곳을 읽은 결과. A.X 4.0 VL은 그대로 8, 고쳐 버림 10, 잘못 읽음 2. KoHandOCR은 그대로 16, 고쳐 버림 2, 잘못 읽음 2.">
+      <p class="t">틀린 맞춤법 20곳을 어떻게 읽었나</p>
+      <div class="bar"><span>A.X 4.0 VL</span><div><i class="k1" style="flex:8">8</i><i class="k2" style="flex:10">10</i><i class="k3" style="flex:2">2</i></div></div>
+      <div class="bar"><span>KoHandOCR</span><div><i class="k1" style="flex:16">16</i><i class="k2" style="flex:2">2</i><i class="k3" style="flex:2">2</i></div></div>
+      <p class="key"><span><i class="k1"></i>쓴 그대로 읽음</span><span><i class="k2"></i>맞춤법을 고쳐 버림</span><span><i class="k3"></i>잘못 읽음</span></p>
+    </div>
+    <div class="tbl"><table class="num">
+      <caption>모델 교체 전후 (직접 쓴 답안 사진 5장, 12월 10일 교체 시점)</caption>
+      <thead><tr><th>무엇을 쟀나</th><th class="n">A.X 4.0 VL</th><th class="n">KoHandOCR</th></tr></thead>
+      <tbody>
+        <tr><th>한 장 읽는 시간</th><td class="n">1.79초</td><td class="n good">0.34~0.41초</td></tr>
+        <tr><th>GPU 메모리</th><td class="n">7.16GiB</td><td class="n good">최대 2.3GB</td></tr>
+        <tr><th>글자 오류율 (낮을수록 좋음)</th><td class="n">1.5%</td><td class="n">1.4%</td></tr>
+      </tbody></table></div>
+    <p class="more"><a href="https://github.com/gonggong77/josunEssayContest/tree/main/hayoung/ocr">OCR 비교 실험과 개발 과정</a></p>
+  </article>
+
+  <article class="case" id="memo">
+    <div class="head"><span class="seal" aria-hidden="true">記</span><div>
+      <h3 class="q">메모봇: 알려 줄 것과 거절할 것을 나눴습니다</h3>
+      <p class="sum">배경지식이 없어 글을 못 쓰는 일은 막고 싶었습니다. 그렇다고 AI가 글을 대신 써 주면 앱의 목적과 어긋납니다.</p></div></div>
+    <div class="cols">
+      <ol class="steps">
+        <li><h4>규칙부터 세웠습니다</h4><p>낱말 뜻과 역사, 제도, 인물은 알려 줍니다. 찬반 근거, 글 구조, 맞춤법 확인, 대신 쓰기는 거절합니다. 과거시험에서는 질문을 5번으로 제한했습니다.</p></li>
+        <li><h4>지어내지 않도록 세 단계로 나눴습니다</h4><p>질문을 거르고, 사전과 위키백과에서 근거를 찾고, 그 근거 안에서 답하게 했습니다. 근거에 없는 숫자가 나온 문장은 코드가 지웁니다.</p></li>
+        <li><h4>모델을 새로 올리지 않았습니다</h4><p>문제생성과 같은 모델에서 어댑터만 끄고 씁니다. 모델을 하나 더 올리지 않고 기능을 늘렸습니다.</p></li>
+      </ol>
+      <figure><div class="phone"><img loading="lazy" src="images/memo.jpg" width="720" height="1558" alt="메모봇 화면. 음서가 뭐야라는 질문에 뜻과 표준국어대사전 출처를 답한다."></div><figcaption class="cap">답은 출처와 함께 메모로 남습니다</figcaption></figure>
+    </div>
+    <div class="tbl"><table class="num">
+      <caption>메모봇 시험 결과 (12월 9일 판)</caption>
+      <thead><tr><th>무엇을 쟀나</th><th class="n">결과</th></tr></thead>
+      <tbody>
+        <tr><th>답해야 할 질문을 잘못 거절</th><td class="n good">0/65</td></tr>
+        <tr><th>답할 질문 30개 중 실제로 답한 수 (개선 전 → 후)</th><td class="n good">6 → 23</td></tr>
+        <tr><th>사실 확인에서 정확했던 답</th><td class="n good">47/54 (87%)</td></tr>
+        <tr><th>답하는 데 걸린 평균 시간</th><td class="n good">0.90초</td></tr>
+      </tbody></table></div>
+    <p class="cap">시간은 위키백과 저장분을 다시 쓸 때의 값이며, 처음 찾는 낱말은 1.23초입니다. 시험 뒤에는 근거를 못 찾은 질문에 Claude가 "AI 답변" 표시를 달고 답하는 단계를 더했습니다.</p>
+    <p class="more"><a href="https://github.com/gonggong77/josunEssayContest/tree/main/hayoung/memo">메모봇 코드와 거절 규칙</a></p>
+  </article>
+
+  <article class="case" id="api">
+    <div class="head"><span class="seal" aria-hidden="true">通</span><div>
+      <h3 class="q">서버와 앱: 모델을 학생이 쓰는 화면까지 이었습니다</h3>
+      <p class="sum">모델이 잘 돌아도 앱에서 쓸 수 없으면 기능이 아닙니다. 그래서 서버를 만들고 앱 화면에 연결했습니다.</p></div></div>
+    <div class="trio">
+      <div><h3>AI API 서버</h3><p>세 기능을 FastAPI 하나로 묶고 API 문서와 시험 스크립트를 썼습니다. 라이브러리 버전이 충돌하는 OCR은 별도 프로세스로 나눴습니다. <a href="https://github.com/gonggong77/josunEssayContest/tree/main/hayoung/server">코드</a></p></div>
+      <div><h3>앱 화면 연결</h3><p>서당 논제 채팅, 사진 제출, 메모봇 화면을 실제 API에 연결했습니다. 원래 글과 고친 글을 비교하는 이력, 과거시험 마감과 임시저장도 만들었습니다.</p></div>
+      <div><h3>책문 72문항</h3><p>조선 임금이 낸 시험 문제를 오늘의 논제로 바꿔 앱용 데이터로 만들었습니다. 72주 동안 매주 새 문제가 열립니다. <a href="https://github.com/gonggong77/josunEssayContest/tree/main/hayoung/data/chaekmun">데이터</a></p></div>
+      <div><h3>과거길 인트로</h3><p>유생이 옛 지도를 걸어 장원급제하는 약 7초 애니메이션을 React 컴포넌트로 만들었습니다. 맨 위 화면이 그 장면입니다. <a href="https://github.com/gonggong77/josunEssayContest/tree/main/hayoung/intro">코드</a></p></div>
+    </div>
+  </article>
+</div></section>
+
+<img class="div" src="images/divider.svg" width="1200" height="60" alt="">
+
+<section id="next"><div class="wrap">
+  <div class="h"><span aria-hidden="true">六</span><h2>한계와 다음 걸음</h2></div>
+  <ul class="todo">
+    <li><b>실제 학생 데이터로 다시 학습하기</b>지금 문제생성 모델은 서비스 전에 마련한 논제 2,200개로 학습했습니다. 서비스가 커지면 학생의 동의를 받고 개인정보를 뺀 뒤, 어떤 논제를 요청하고 고르고 넘겼는지 모으겠습니다. 모델이 낸 논제를 그대로 되먹이지 않고, 학생의 선택과 사람의 검수를 거친 것만 골라 다시 파인튜닝하겠습니다. 이때 난이도 표시도 넣어 아직 반영되지 않는 "쉬운 논제" 요청에 답하고, 뉴스 논제 20개 중 2~3개였던 어색한 문장도 줄이겠습니다.</li>
+    <li><b>OCR 시험 사진 늘리기</b>지금은 5장으로 쟀습니다. 원고지, 어두운 사진, 비스듬한 사진까지 모아 다시 재겠습니다.</li>
+    <li><b>메모봇을 실제 학생 질문으로 시험하기</b>처음 보는 표현은 거절할 질문 10개 중 8개를 막았습니다. 답 54개 중 부정확 4개, 오류 3개도 남아 있어 실제 질문을 모아 고치겠습니다.</li>
+    <li><b>대화 이어 가기</b>논제 추천과 메모봇의 기억이 서버 메모리에만 있습니다. DB에 저장해 다시 접속해도 이어지게 하겠습니다.</li>
+  </ul>
+</div></section>
+
+<img class="div" src="images/divider.svg" width="1200" height="60" alt="">
+
+<section id="team"><div class="wrap">
+  <div class="h"><span aria-hidden="true">七</span><h2>팀·링크</h2></div>
+  <p class="lead"><strong>팀 과거보러가조</strong>, 두 사람입니다. 한 사람이 한 기능을 모델 학습부터 서버, 앱 화면까지 끝까지 맡았습니다.</p>
+  <div class="beam"></div>
+  <div class="pair">
+    <div class="who a"><div class="hopae"><b>박하영</b><span class="seal" aria-hidden="true">問</span></div>
+      <div><h3>논제를 내고 글을 읽는 일</h3><ul>
+        <li>문제생성 LLM 파인튜닝, 뉴스 MCP</li><li>손글씨 OCR, 메모봇</li><li>AI API 서버, 앱 연결</li><li>논제 학습 데이터, 책문 데이터</li><li>과거길 인트로, 서당·이력 화면</li></ul></div></div>
+    <div class="who b"><div class="hopae"><b>이현경</b><span class="seal" aria-hidden="true">訓</span></div>
+      <div><h3>글을 채점하고 가르치는 일</h3><ul>
+        <li>평가 LLM 파인튜닝</li><li>훈장님 에이전트, 세 스승 수업</li><li>훈장님 서버, vLLM 서빙과 배포</li><li>수업 학습 데이터, 골든셋 시험</li><li>앱 뼈대, 로그인, 손님 모드</li></ul></div></div>
+  </div>
+  <p class="cap tools">제가 쓴 도구: Python, PyTorch, QLoRA(PEFT), FastAPI, MCP, PaddleOCR, React, TypeScript, Claude Code(코드 작성과 시험 실행 보조)</p>
+  <div class="links">
+    <a href="https://github.com/gonggong77/josunEssayContest"><b>GitHub 저장소</b><span>프로젝트 전체 코드</span></a>
+    <a href="https://github.com/gonggong77/josunEssayContest/tree/main/hayoung"><b>내 작업 폴더</b><span>박하영이 만든 코드와 실험 기록</span></a>
+    <a href="videos/promo.mp4" target="_blank" rel="noopener"><b>홍보영상</b><span>38초, MP4</span></a>
+    <a href="docs/presentation.pdf" target="_blank" rel="noopener"><b>발표자료</b><span>78쪽, PDF 7.7MB</span></a>
+  </div>
+</div></section>
+
+</main>
+
+<footer><div class="wrap">
+  JoseonEssayContest · 조선논술대전<br>
+  만든 사람 박하영 · <a href="https://github.com/hayoung-create/Joseon_Essay_Contest">github.com/hayoung-create/Joseon_Essay_Contest</a>
+</div></footer>
+
+<script>
+// 오른쪽 위치 표시: 지금 보는 장을 붉게
+(function () {
+  var rail = document.querySelector('.rail'), btn = rail.querySelector('button');
+  var items = [].map.call(rail.querySelectorAll('a'), function (a) {
+    return { li: a.parentNode, a: a, el: document.getElementById(a.hash.slice(1)) };
+  });
+  var main = items.filter(function (x) { return x.a.querySelector('i'); });
+  var subs = items.filter(function (x) { return !x.a.querySelector('i'); });
+  function last(list, y) {
+    var hit = null;
+    list.forEach(function (x) { if (x.el.getBoundingClientRect().top <= y) hit = x; });
+    return hit;
+  }
+  function mark() {
+    var y = innerHeight * .4, m = last(main, y);
+    if (innerHeight + scrollY >= document.documentElement.scrollHeight - 4) m = main[main.length - 1];
+    var b = m && m.el.id === 'work' ? last(subs, y) : null;
+    items.forEach(function (x) {
+      var on = x === m || x === b;
+      x.li.classList.toggle('on', on);
+      if (on) x.a.setAttribute('aria-current', 'true'); else x.a.removeAttribute('aria-current');
+    });
+    btn.querySelector('i').textContent = m ? m.a.querySelector('i').textContent : '論';
+    btn.querySelector('span').textContent = m ? m.a.querySelector('span').textContent : '목차';
+  }
+  function open(v) { rail.classList.toggle('open', v); btn.setAttribute('aria-expanded', v); }
+  btn.addEventListener('click', function () { open(!rail.classList.contains('open')); });
+  document.addEventListener('click', function (e) { if (!btn.contains(e.target)) open(false); });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') open(false); });
+  addEventListener('scroll', mark, { passive: true });
+  addEventListener('resize', mark); addEventListener('load', mark); mark();
+})();
+
+// 영상 아래 단추: 해당 장면부터 재생
+var v = document.getElementById('v');
+document.querySelector('.chap').addEventListener('click', function (e) {
+  var b = e.target.closest('button'); if (!b) return;
+  var go = function () { v.currentTime = Number(b.dataset.t); v.play(); };
+  if (v.readyState >= 1) go();
+  else { v.addEventListener('loadedmetadata', go, { once: true }); v.preload = 'auto'; v.load(); }
+  v.scrollIntoView({ block: 'center' });
+});
+</script>
+</body>
+</html>
