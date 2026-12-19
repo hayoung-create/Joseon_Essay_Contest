@@ -1,21 +1,23 @@
 <div align="center">
 
-# 조선논술대전 · Joseon Essay Contest
-
-**AI 훈장님과 함께 서당에서 글쓰기를 배우고, 과거시험에서 겨루는 논술 학습 앱**
+<a href="https://hayoung-create.github.io/Joseon_Essay_Contest/"><img src="images/readme/hero.svg" width="100%" alt="조선논술대전: 서당에서 배우고 과거시험에서 겨루는 AI 논술 학습 앱. 박하영, 논제를 내고 글을 읽고 길을 여는 일"/></a>
 
 ### 🌐 [프로젝트 페이지 바로가기](https://hayoung-create.github.io/Joseon_Essay_Contest/)
 
-[🎬 소개 영상](https://www.youtube.com/watch?v=qfXVBATKFz0) ·
-[📑 발표자료](docs/presentation.pdf) ·
-[💻 내가 쓴 코드](https://github.com/gonggong77/josunEssayContest/tree/main/hayoung) ·
-[🤝 팀 저장소](https://github.com/gonggong77/josunEssayContest)
+<img src="https://img.shields.io/badge/LLM-A.X_4.0_Light_+_QLoRA-B33A2B?style=flat-square" alt="LLM: A.X 4.0 Light, QLoRA"/>
+<img src="https://img.shields.io/badge/OCR-KoHandOCR-5A2E22?style=flat-square" alt="OCR: KoHandOCR"/>
+<img src="https://img.shields.io/badge/서버-FastAPI_·_MCP-C9A227?style=flat-square" alt="서버: FastAPI, MCP"/>
+<img src="https://img.shields.io/badge/앱-React_+_TypeScript-2F5D62?style=flat-square" alt="앱: React, TypeScript"/>
 
-<a href="https://hayoung-create.github.io/Joseon_Essay_Contest/"><img src="images/poster.jpg" width="80%" alt="조선논술대전 앱의 과거길 인트로와 주요 기능 목록"/></a>
+[🎬 소개 영상](https://www.youtube.com/watch?v=qfXVBATKFz0) · [📑 발표자료](docs/presentation.pdf) · [💻 내가 쓴 코드](https://github.com/gonggong77/josunEssayContest/tree/main/hayoung) · [🤝 팀 저장소](https://github.com/gonggong77/josunEssayContest)
 
 </div>
 
-## 👩‍💻 박하영 ― AI 기능을 모델부터 앱 화면까지
+## 一. 호패(號牌) ― 박하영이 맡은 일
+
+> **2인 팀 프로젝트** · 문제생성 LLM, 손글씨 OCR, 메모봇, AI 서버와 앱 연결 담당
+
+<img src="images/readme/hopae.svg" width="100%" alt="박하영의 호패와 맡은 일 여섯 가지"/>
 
 학생이 **논제를 받는 순간부터 글을 내는 순간까지** 쓰는 AI 기능을 맡았습니다.
 데이터 구축, 모델 학습과 평가, API 서버, 앱 화면 연결까지 이어서 개발했습니다.
@@ -37,7 +39,15 @@
 </tr>
 </table>
 
-## 🔍 이렇게 풀었습니다
+<img src="images/readme/divider.svg" width="100%" alt=""/>
+
+## 二. 과거길 ― 학생이 걷는 여섯 걸음
+
+<img src="images/readme/gwageo-road.svg" width="100%" alt="과거길: 논제 받기와 글쓰기는 박하영, 채점과 스승의 수업은 이현경, 고쳐 쓰기와 과거시험은 함께"/>
+
+<img src="images/readme/divider.svg" width="100%" alt=""/>
+
+## 三. 장원급제 답안 ― 이렇게 풀었습니다
 
 ### 1. 문제생성 LLM: 안 되는 부분만 골라 학습
 - **문제:** 기본 모델은 긴 글로 답해서 앱이 논제를 꺼낼 수 없었습니다.
@@ -52,11 +62,13 @@
 ### 3. 메모봇: 알려 줄 것과 거절할 것을 구분
 - **문제:** 배경지식은 도와주되, AI가 글을 대신 써 주면 안 됩니다.
 - **판단:** 질문 거르기 → 근거 찾기 → 근거 안에서 답하기의 세 단계로 나눴습니다.
-- **결과:** 답해야 할 질문 65개를 하나도 막지 않았고, 사실 확인 답변 정확도는 **47/54(87%)**입니다.
+- **결과:** 답해야 할 질문 65개를 하나도 막지 않았고, 사실 확인 답변 정확도는 **87%**(47/54)입니다.
 
 > 실험 과정과 한계, 다음 계획은 [프로젝트 페이지](https://hayoung-create.github.io/Joseon_Essay_Contest/)에 정리했습니다.
 
-## 🛠️ 사용 기술
+<img src="images/readme/divider.svg" width="100%" alt=""/>
+
+## 四. 문방사우 ― 사용 기술
 
 | 분야 | 기술 |
 |---|---|
@@ -65,7 +77,7 @@
 | **서버** | Python · FastAPI |
 | **앱** | React · TypeScript |
 
-## 🤝 팀과 협업 기록
+## 五. 방목(榜目) ― 팀과 협업 기록
 
 2인 팀 **과거보러가조**의 프로젝트입니다. 기능별로 나눠, 각자 모델부터 앱 화면까지 맡았습니다.
 
@@ -77,3 +89,9 @@
 - [내 커밋](https://github.com/gonggong77/josunEssayContest/commits?author=hayoung-create)
 - [내 PR](https://github.com/gonggong77/josunEssayContest/pulls?q=is%3Apr+author%3Ahayoung-create)
 - [팀 저장소 전체 코드](https://github.com/gonggong77/josunEssayContest)
+
+<img src="images/readme/divider.svg" width="100%" alt=""/>
+
+<div align="center">
+<sub>🌸 움직이는 그림은 팀 저장소 README의 디자인을 바탕으로 이 페이지에 맞게 고쳤습니다.<br/><b>조선논술대전</b> · 박하영</sub>
+</div>
